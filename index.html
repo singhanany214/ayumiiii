@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ayummiiiiiiiii</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Pacifico&family=Montserrat&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:Poppins,sans-serif;
+  overflow:hidden;
+  background:white;
+}
+
+.final-font{
+  font-family: 'Playfair Display', serif;
+  max-width: 85%;
+  margin: 0 auto;
+  line-height: 1.45;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* SCREENS */
+.screen{
+  width:100vw;
+  height:100dvh;
+  display:none;
+  position:relative;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding: 20px;
+}
+.active{display:flex}
+
+/* RESPONSIVE GIFS */
+.screen img.gif{
+  max-width: 85vw;
+  max-height: 45dvh;
+  width: auto;
+  height: auto;
+  border-radius: 16px;
+  margin-bottom: 16px;
+}
+
+/* PINK GLOW EDIT FRAME */
+.glow-frame{
+  position: relative;
+  width: min(82vw, 380px);
+  aspect-ratio: 4 / 5;
+  max-height: 62dvh;
+  border-radius: 24px;
+  padding: 6px;
+  background: linear-gradient(135deg, #ff7ad9, #ff2e93, #ffc2e2, #ff5ec4);
+  background-size: 300% 300%;
+  animation: borderShift 4s ease infinite, pinkPulse 2s ease-in-out infinite alternate;
+  box-shadow:
+    0 0 18px rgba(255, 105, 180, 0.8),
+    0 0 38px rgba(255, 46, 147, 0.55),
+    inset 0 0 14px rgba(255, 192, 226, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.glow-frame video{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 19px;
+  background: #1a0624;
+  display: block;
+}
+
+/* Square 1:1 frame for Edit 2 (valo.mp4) */
+#s5c .glow-frame{
+  aspect-ratio: 1 / 1;
+  width: min(84vw, 400px);
+  max-height: 60dvh;
+}
+
+#s5c .glow-frame video{
+  object-fit: cover;
+}
+
+.edit-fallback{
+  width: 100%;
+  height: 100%;
+  border-radius: 19px;
+  background: radial-gradient(circle at top, #4b1248, #1a051d);
+  color: #ffe4f2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+}
+
+@keyframes borderShift{
+  0%{background-position: 0% 50%}
+  50%{background-position: 100% 50%}
+  100%{background-position: 0% 50%}
+}
+
+@keyframes pinkPulse{
+  from{
+    box-shadow:
+      0 0 14px rgba(255, 105, 180, 0.7),
+      0 0 28px rgba(255, 46, 147, 0.45);
+  }
+  to{
+    box-shadow:
+      0 0 24px rgba(255, 130, 200, 0.95),
+      0 0 52px rgba(255, 46, 147, 0.75);
+  }
+}
+
+/* TEXT */
+.big{font-size:clamp(28px, 6vw, 46px)}
+.small{font-size:14px}
+.red{color:red}
+.black{color:black}
+.purple{color:purple}
+.magic{font-family:Pacifico}
+.alt{font-family:Montserrat}
+
+/* BUTTON */
+button{
+  padding:12px 30px;
+  margin-top:16px;
+  border:none;
+  border-radius:30px;
+  background:#ff69b4;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+  z-index: 10;
+}
+button:hover{
+  transform: scale(1.05);
+  background: #ff4da6;
+}
+
+.btn-group{
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* HEARTS */
+.heart{
+  position:absolute;
+  bottom:-40px;
+  font-size:20px;
+  animation:float 6s linear infinite;
+  opacity:0.7;
+  pointer-events: none;
+}
+@keyframes float{
+  to{transform:translateY(-120vh);opacity:0}
+}
+
+/* GLOW TEXT */
+.glow{
+  animation:glow 2s infinite alternate, move 2s infinite ease-in-out;
+}
+@keyframes glow{
+  from{text-shadow:0 0 5px pink}
+  to{text-shadow:0 0 20px violet}
+}
+@keyframes move{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+
+/* MESSAGE BOX */
+.msg-box{
+  padding:18px 25px;
+  border-radius:20px;
+  border:2px solid rgba(255,255,255,0.5);
+  background:rgba(255,255,255,0.2);
+  backdrop-filter:blur(6px);
+  animation:boxGlow 2s infinite alternate;
+  max-width: 90vw;
+}
+@keyframes boxGlow{
+  from{box-shadow:0 0 8px rgba(255,182,255,0.4)}
+  to{box-shadow:0 0 18px rgba(216,180,254,0.9)}
+}
+
+/* DARK PURPLE */
+.dark{
+  background: radial-gradient(circle at top, #3a0f6f, #14001f);
+  color:#f5e9ff;
+}
+
+/* LIGHT PINK */
+.pink-bg{
+  background:#ffe4ec;
+  color:#5a0f2e;
+}
+
+/* CAKE */
+#cake-wrap{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:-250px;
+  opacity:0;
+  transition:bottom 1.2s ease, opacity 1s ease;
+}
+#cake-wrap.show{
+  bottom:40px;
+  opacity:1;
+}
+
+/* BALLOONS */
+.balloon{
+  position:absolute;
+  bottom:-100px;
+  background:linear-gradient(145deg,#ff7ad9,#c77dff);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:600;
+  color:white;
+  box-shadow:0 0 14px #ffd6ff;
+  animation:rise 4s ease-out forwards, sparkle 1.5s infinite alternate;
+  pointer-events: none;
+}
+.balloon::after{
+  content:'';
+  position:absolute;
+  bottom:-20px;
+  width:2px;height:20px;
+  background:white;
+}
+@keyframes rise{to{transform:translateY(var(--rise-y, -72vh))}}
+@keyframes sparkle{
+  from{box-shadow:0 0 10px #ffd6ff}
+  to{box-shadow:0 0 24px #d8b4fe}
+}
+
+/* FIREWORKS */
+.firework{
+  position:absolute;
+  width:6px;height:6px;
+  background:transparent;
+  animation:explode 1.2s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes explode{
+  to{
+    box-shadow:
+      0 -80px #ff7ad9,
+      56px -56px #c77dff,
+      80px 0 #ffd6ff,
+      56px 56px #ff9dfc,
+      0 80px #d8b4fe,
+      -56px 56px #ff7ad9,
+      -80px 0 #ffd6ff,
+      -56px -56px #c77dff;
+    opacity:0;
+  }
+}
+
+/* GIFT */
+.gift-box{
+  width:180px;height:180px;position:relative;
+  margin-top: 30px;
+}
+.gift-body{
+  width:100%;height:100%;
+  background:#ff4d6d;border-radius:12px;
+}
+.gift-lid{
+  position:absolute;top:-36px;width:106%;left:-3%;height:46px;
+  background:#ff7a8a;border-radius:12px 12px 0 0;
+  transform-origin:bottom;transition:transform 1s ease;
+}
+.open .gift-lid{transform:rotateX(120deg)}
+.shake{animation:shake .5s}
+@keyframes shake{
+  0%,100%{transform:rotate(0)}
+  25%{transform:rotate(3deg)}
+  75%{transform:rotate(-3deg)}
+}
+
+/* POSITIONING */
+.center-msg{position:absolute;top:24px}
+.center-btn{position:absolute;top:145px}
+
+@media (max-width: 768px) {
+  #cake-wrap.show{
+    bottom: 60px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="tekit.mp3" type="audio/mpeg">
+</audio>
+
+<div class="screen active" id="s1">
+  <div class="big black">Happy Birthday <span class="red">ayummiiiiiiiii</span></div>
+  <div class="small black alt">You mean more to me than the words can ever explain</div>
+  <div class="big glow">It's Your Birthday!</div>
+  <div class="purple">Ready for your surprise</div>
+  <div class="small black magic">Something magical is about to unfold</div>
+  <button onclick="go('2')">Lets Celebrate</button>
+</div>
+
+<div class="screen" id="s2">
+  <img class="gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbDlkdjZscnI0YnoxMGV1eGxpbmZqMTRweHUzZzBkcTV3eThxeHk0byZlcD12MV9naWZzX3NlYXJjaCZjdD1n/ruhRMwYZkcJ8q7QtqV/giphy.gif" alt="Celebration">
+  <div class="msg-box">Its Your special dayy yeyey!</div>
+  <button onclick="go('3')">Next</button>
+</div>
+
+<div class="screen" id="s3">
+  <img class="gif" src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWdrZ2h1OW05d2JzemFmcTY0ZDNramxkYXM2Nzc3bjc4YXRoZHoxMSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/vIIbrC80HHN7O/giphy.gif" alt="Question">
+  <div class="msg-box">Do you wanna see what i made??</div>
+  <div class="btn-group">
+    <button onclick="go('4')">Yes</button>
+    <button onclick="go('9')">No</button>
+  </div>
+</div>
+
+<div class="screen" id="s4">
+  <img class="gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbHUycWZseXJrc2FxNm1wdnlzN3R0aTlpNXg5MmdsOTZxenpxaTRkOCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/sb08e2jEdp3J2xMgus/giphy.gif" alt="Look at it">
+  <div class="msg-box">Have a look at it, ayummiiiiiiiii</div>
+  <button onclick="go('5')">Lets Goo</button>
+</div>
+
+<div class="screen" id="s9">
+  <img class="gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExejRiM3RycmdqOGlnbWlvbHJiejJlcDlqaTlvdW54ZWM3N2djZHV4dyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/RCbXWg6QzBFCw/giphy.gif" alt="How dare you">
+  <div class="msg-box">How daree You 😤!!</div>
+  <button onclick="go('2')">Retry</button>
+</div>
+
+<div class="screen" id="s5">
+  <div class="msg-box center-msg">
+    <h1>Lets Celebrate!</h1>
+    <p class="small">click on the button to decorate</p>
+  </div>
+  <div id="cake-wrap">
+    <img id="cake" src="cake.png" width="200" alt="Birthday Cake" onerror="this.style.display='none'; document.getElementById('fallback-cake').style.display='block';">
+    <div id="fallback-cake" style="display:none; font-size:120px; line-height:1;">🎂</div>
+  </div>
+  <button id="actionBtn" class="center-btn" onclick="lightUp()">Lets light up</button>
+</div>
+
+<!-- EDIT SCREEN 1 -->
+<div class="screen dark" id="s5b">
+  <div class="glow-frame">
+    <video id="video1" src="ayumi.mp4" loop muted playsinline preload="metadata" onerror="this.style.display='none'; document.getElementById('edit1-fallback').style.display='flex';"></video>
+    <div id="edit1-fallback" class="edit-fallback" style="display:none;">
+      <div style="font-size:36px;">✨💖✨</div>
+      <div class="magic" style="font-size:22px;">Edit 1 (MP4)</div>
+      <div class="small">Put <code>edit1.mp4</code> in your folder</div>
+    </div>
+  </div>
+  <button onclick="go('5c')">aage toh dekho hehe :3</button>
+</div>
+
+<!-- EDIT SCREEN 2 -->
+<div class="screen dark" id="s5c">
+  <div class="glow-frame">
+    <video id="video2" src="valo.mp4" loop muted playsinline preload="metadata" onerror="this.style.display='none'; document.getElementById('edit2-fallback').style.display='flex';"></video>
+    <div id="edit2-fallback" class="edit-fallback" style="display:none;">
+      <div style="font-size:36px;">🌸💜🌸</div>
+      <div class="magic" style="font-size:22px;">Edit 2 (MP4)</div>
+      <div class="small">Put <code>valo.mp4</code> in your folder</div>
+    </div>
+  </div>
+  <button onclick="go('6')">A cutiee message for cutuu</button>
+</div>
+
+<div class="screen pink-bg" id="s6">
+  <div class="gift-box" id="giftBox">
+    <div class="gift-lid"></div>
+    <div class="gift-body"></div>
+  </div>
+  <button onclick="openGift()">Click to open</button>
+</div>
+
+<div class="screen pink-bg" id="s7">
+  <h1 class="final-font" id="finalMessage"> ayummiii itss yourrr bdayyy happpyyy birthdayyyy too youuu its your bdayy and i wannna sayyy thankyouu for playing with me did you see that
+    edit jo mene dala you remember how we used to playy and how you used to get jealous over kira hehehe you were such a cutiee and still you're soo cutee 
+    you're like you carries calm like moonlight and strength like quiet tides, the kind of soul that makes the world softer just by being in it hehhe you're the best thing that has ever happened to me
+    i always enjoyed playing with ya ik i get jealous easily and i get mad over you so easily and sometimes i annoy you too bit i only do that because you're my fav i cant see you with anyone else rather 
+    than mee , i alwayss wanna see you happy i alwayss wanna play games with yaaa i alwayss wanna laugh with yaaa i wanna spend my time with yaaa i wanna make your life your day special cause you're special to me
+    you deserve every happiness hehehe ik you'ree dumboo and you sometimes kuch bhi soch leti ho but thats the cute thing about you like i just wanna you to be clingy with me i cant see you with anyone cause you i just..
+    wanna be with you i just want you to be with me ik im very selfish but you mean to me a lot thats why i get jealous so easilyyy hehehehe 
+    like even the most chaotic days feel lighter cause of youuuu , you're soo kinddd and you're energy makes every momenttt soo memorableeee im just soo happy to have you by my sideee 
+    i'll alwaysss lovee u my cutieeeeeee :3
+  </h1>
+</div>
+
+<script>
+let stage=0, hearts=null, fireworks=null, fadeInterval=null;
+
+function fadeMusicTo(targetVolume, duration = 600){
+  const music = document.getElementById("music");
+  if(!music) return;
+  clearInterval(fadeInterval);
+
+  const startVolume = music.volume;
+  const steps = 20;
+  const stepTime = duration / steps;
+  const delta = (targetVolume - startVolume) / steps;
+  let currentStep = 0;
+
+  fadeInterval = setInterval(() => {
+    currentStep++;
+    const nextVol = startVolume + delta * currentStep;
+    music.volume = Math.max(0, Math.min(1, nextVol));
+    if(currentStep >= steps){
+      music.volume = targetVolume;
+      clearInterval(fadeInterval);
+    }
+  }, stepTime);
+}
+
+function stopAndMuteVideo(videoEl){
+  if(!videoEl) return;
+  videoEl.pause();
+  videoEl.muted = true;
+  videoEl.currentTime = 0;
+}
+
+function handleEditVideos(id){
+  const v1 = document.getElementById("video1");
+  const v2 = document.getElementById("video2");
+
+  if(id === '5b'){
+    stopAndMuteVideo(v2);
+    if(v1){
+      v1.muted = false;
+      v1.volume = 1.0;
+      v1.currentTime = 0;
+      v1.play().catch(()=>{});
+    }
+    fadeMusicTo(0.15);
+  } else if(id === '5c'){
+    stopAndMuteVideo(v1);
+    if(v2){
+      v2.muted = false;
+      v2.volume = 1.0;
+      v2.currentTime = 0;
+      v2.play().catch(()=>{});
+    }
+    fadeMusicTo(0.15);
+  } else {
+    stopAndMuteVideo(v1);
+    stopAndMuteVideo(v2);
+    fadeMusicTo(1.0);
+  }
+}
+
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+id).classList.add('active');
+
+  handleEditVideos(id);
+
+  if(id==='5'){
+    startFireworks();
+  } else {
+    stopFireworks();
+  }
+
+  if(id!=='5'){
+    startHearts();
+  } else {
+    stopHearts();
+  }
+
+  if(id==='7'){
+    setTimeout(fitFinalText, 50);
+  }
+}
+
+function startHearts(){
+  if(hearts) return;
+  hearts=setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";h.innerHTML="💖";
+    h.style.left=Math.random()*95+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },300);
+}
+function stopHearts(){clearInterval(hearts);hearts=null}
+
+function startFireworks(){
+  if(fireworks) return;
+  fireworks=setInterval(()=>{
+    let f=document.createElement("div");
+    f.className="firework";
+    f.style.left=Math.random()*90+"vw";
+    f.style.top=Math.random()*60+"vh";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1200);
+  },500);
+}
+function stopFireworks(){clearInterval(fireworks);fireworks=null}
+
+function lightUp(){
+  const s5 = document.getElementById("s5");
+  const cakeWrap = document.getElementById("cake-wrap");
+  const actionBtn = document.getElementById("actionBtn");
+
+  stage++;
+  if(stage===1){
+    s5.classList.add("dark");
+    cakeWrap.classList.add("show");
+    actionBtn.innerText="Fly the balloons";
+  }else if(stage===2){
+    createLetterBalloons();
+    actionBtn.innerText="kuch khaas tumhare liye <3";
+  }else{
+    removeLetterBalloons();
+    go('5b');
+  }
+}
+
+function createLetterBalloons(){
+  const lines = ["HAPPY BIRTHDAY", "AYUMMIIII"];
+  lines.forEach((line, rowIdx) => {
+    const maxSpacing = Math.min(44, (window.innerWidth - 30) / line.length);
+    const size = Math.max(24, maxSpacing - 4);
+    const startX = (window.innerWidth - line.length * maxSpacing) / 2;
+
+    [...line].forEach((c, i) => {
+      if(c === " ") return;
+      let b = document.createElement("div");
+      b.className = "balloon";
+      b.innerText = c;
+      b.style.width = size + "px";
+      b.style.height = (size * 1.25) + "px";
+      b.style.fontSize = (size * 0.45) + "px";
+      b.style.left = (startX + i * maxSpacing) + "px";
+      b.style.setProperty("--rise-y", rowIdx === 0 ? "-72vh" : "-60vh");
+      document.body.appendChild(b);
+    });
+  });
+}
+
+function removeLetterBalloons(){
+  document.querySelectorAll(".balloon").forEach(b=>b.remove());
+}
+
+function openGift(){
+  const giftBox = document.getElementById("giftBox");
+  giftBox.classList.add("shake");
+  setTimeout(()=>{
+    giftBox.classList.add("open");
+    setTimeout(()=>go('7'),1200);
+  },500);
+}
+
+window.onload=()=>{
+  startHearts();
+  stopAndMuteVideo(document.getElementById("video1"));
+  stopAndMuteVideo(document.getElementById("video2"));
+};
+
+document.addEventListener("click",()=>{
+  const music = document.getElementById("music");
+  if(music) music.play().catch(()=>{});
+},{once:true});
+
+function fitFinalText(){
+  const el = document.getElementById("finalMessage");
+  if(!el) return;
+
+  let fontSize = 32;
+  el.style.fontSize = fontSize + "px";
+
+  while (
+    (el.scrollHeight > window.innerHeight * 0.85 ||
+     el.scrollWidth > window.innerWidth * 0.9) &&
+    fontSize > 14
+  ){
+    fontSize -= 1;
+    el.style.fontSize = fontSize + "px";
+  }
+}
+
+window.addEventListener("resize", fitFinalText);
+</script>
+
+</body>
+</html>
